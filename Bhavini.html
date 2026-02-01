@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bhavini ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #ff5f7e, #2b1055);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: rgba(255,255,255,0.15);
+    padding: 35px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    z-index: 2;
+    width: 340px;
+}
+
+img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.yes {
+    background: #ff2e63;
+    color: white;
+}
+
+.no {
+    background: #aaa;
+    color: white;
+    position: absolute;
+}
+
+.message {
+    display: none;
+    font-size: 19px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: pink;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(10); opacity: 0; }
+}
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<div class="box">
+    <img src="bhavini.jpg" alt="Bhavini">
+
+    <h1>Bhavini 💖</h1>
+    <p>
+        Tumhari ek muskurahat,<br>
+        meri poori duniya badal deti hai ✨
+    </p>
+
+    <h2>Will you be my Valentine? 💌</h2>
+
+    <button class="yes" onclick="yesClicked()">Yes 💍</button>
+    <button class="no" onmouseover="moveNo()">No 🙃</button>
+
+    <div class="message" id="loveMessage">
+        🌹 Bhavini 🌹<br><br>
+
+        Tum sirf meri Valentine nahi,<br>
+        **meri zindagi ka sabse khoobsurat ehsaas ho** ❤️<br><br>
+
+        Jab bhi main tumhe dekhta hoon,<br>
+        duniya khud hi thehar jaati hai…<br><br>
+
+        From today and forever,<br>
+        I want every smile, every dream,<br>
+        every Valentine — **with YOU** 💕<br><br>
+
+        Always yours,<br>
+        ❤️ Rahul
+    </div>
+</div>
+
+<!-- Hindi Romantic Music -->
+<audio id="bgMusic" loop>
+    <source src="https://pagalworld.com.se/files/download/id/6877" type="audio/mpeg">
+</audio>
+
+<script>
+function moveNo() {
+    const no = document.querySelector('.no');
+    no.style.top = Math.random() * 80 + "%";
+    no.style.left = Math.random() * 80 + "%";
+}
+
+function yesClicked() {
+    document.querySelector('.yes').style.display = "none";
+    document.querySelector('.no').style.display = "none";
+    document.getElementById('loveMessage').style.display = "block";
+    hearts();
+    fireworks();
+}
+
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+function hearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = Math.random() * 25 + 15 + "px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+}
+
+function fireworks() {
+    for(let i=0;i<30;i++){
+        const f = document.createElement("div");
+        f.className = "firework";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
